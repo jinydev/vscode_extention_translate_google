@@ -1,0 +1,257 @@
+{
+  "name": "jiny-translate-google",
+  "displayName": "Live Google Translate (Insert Below)",
+  "description": "Free no-API-key Google Translate for VS Code: select any sentence or Markdown block and press a shortcut or right-click to auto-insert the translation on the next line (default EN -> KO).",
+  "version": "1.0.0",
+  "publisher": "jinydev",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters",
+    "Education"
+  ],
+  "keywords": [
+    "translate",
+    "google translate",
+    "markdown translate",
+    "korean",
+    "english",
+    "bilingual",
+    "insert below"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:jinyTranslate.insertBelow",
+    "onCommand:jinyTranslate.insertBelowReverse",
+    "onCommand:jinyTranslate.replaceSelection",
+    "onCommand:jinyTranslate.insertBelowWithPicker",
+    "onCommand:jinyTranslate.translateDocumentBilingual",
+    "onCommand:jinyTranslate.translateDocumentNewFile",
+    "onCommand:jinyTranslate.selectLanguages",
+    "onCommand:jinyTranslate.clearCache"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jinyTranslate.insertBelow",
+        "title": "Translate & Insert Below",
+        "category": "Google Translate",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "jinyTranslate.insertBelowReverse",
+        "title": "Translate & Insert Below (Reverse)",
+        "category": "Google Translate"
+      },
+      {
+        "command": "jinyTranslate.replaceSelection",
+        "title": "Translate & Replace Selection",
+        "category": "Google Translate"
+      },
+      {
+        "command": "jinyTranslate.insertBelowWithPicker",
+        "title": "Translate & Insert Below (Choose Target Language...)",
+        "category": "Google Translate"
+      },
+      {
+        "command": "jinyTranslate.translateDocumentBilingual",
+        "title": "Translate Document (Bilingual Paragraph-by-Paragraph)",
+        "category": "Google Translate"
+      },
+      {
+        "command": "jinyTranslate.translateDocumentNewFile",
+        "title": "Translate Document to New File",
+        "category": "Google Translate"
+      },
+      {
+        "command": "jinyTranslate.selectLanguages",
+        "title": "Change Translation Languages",
+        "category": "Google Translate"
+      },
+      {
+        "command": "jinyTranslate.clearCache",
+        "title": "Clear Translation Cache",
+        "category": "Google Translate"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "jinyTranslate.insertBelow",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "jinyTranslate.insertBelow",
+        "key": "ctrl+k t",
+        "mac": "cmd+k t",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "jinyTranslate.insertBelowReverse",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "jinyTranslate.replaceSelection",
+        "key": "ctrl+k shift+t",
+        "mac": "cmd+k shift+t",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "jinyTranslate.insertBelow",
+          "when": "editorHasSelection",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "jinyTranslate.insertBelowReverse",
+          "when": "editorHasSelection",
+          "group": "1_modification@2"
+        },
+        {
+          "command": "jinyTranslate.replaceSelection",
+          "when": "editorHasSelection",
+          "group": "1_modification@3"
+        },
+        {
+          "command": "jinyTranslate.insertBelowWithPicker",
+          "when": "editorHasSelection",
+          "group": "1_modification@4"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "jinyTranslate.insertBelow",
+          "when": "editorLangId == markdown",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Google Translate Configuration",
+      "properties": {
+        "jinyTranslate.sourceLanguage": {
+          "type": "string",
+          "default": "en",
+          "enum": [
+            "en",
+            "auto",
+            "ko",
+            "ja",
+            "zh-CN",
+            "zh-TW",
+            "fr",
+            "de",
+            "es",
+            "ru",
+            "vi",
+            "th",
+            "id",
+            "pt",
+            "it"
+          ],
+          "description": "Default source language (default: en). Set to 'auto' for automatic language detection."
+        },
+        "jinyTranslate.targetLanguage": {
+          "type": "string",
+          "default": "ko",
+          "enum": [
+            "ko",
+            "en",
+            "ja",
+            "zh-CN",
+            "zh-TW",
+            "fr",
+            "de",
+            "es",
+            "ru",
+            "vi",
+            "th",
+            "id",
+            "pt",
+            "it"
+          ],
+          "description": "Default target language (default: ko)."
+        },
+        "jinyTranslate.insertBlankLine": {
+          "type": "boolean",
+          "default": false,
+          "description": "Insert a blank line between the original block and the translated block."
+        },
+        "jinyTranslate.insertPrefix": {
+          "type": "string",
+          "default": "",
+          "description": "Optional prefix prepended to each inserted translated line (e.g. '> ' for Markdown blockquote)."
+        },
+        "jinyTranslate.preserveMarkdownSyntax": {
+          "type": "boolean",
+          "default": true,
+          "description": "Protect Markdown code blocks, inline code, KaTeX math, links, and alerts during translation."
+        },
+        "jinyTranslate.client": {
+          "type": "string",
+          "enum": [
+            "gtx",
+            "webapp"
+          ],
+          "default": "gtx",
+          "description": "Google Translate client mode (stichoza/google-translate-php compatible: 'gtx' or 'webapp')."
+        },
+        "jinyTranslate.baseUrl": {
+          "type": "string",
+          "default": "https://translate.googleapis.com/translate_a/single",
+          "description": "Google Translate endpoint URL (override for mirror or custom proxy)."
+        },
+        "jinyTranslate.chunkSize": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 500,
+          "maximum": 4800,
+          "description": "Maximum characters per request chunk for long text translation."
+        },
+        "jinyTranslate.requestDelayMs": {
+          "type": "number",
+          "default": 250,
+          "minimum": 0,
+          "maximum": 3000,
+          "description": "Delay (ms) between consecutive chunk requests to prevent HTTP 429 rate limiting."
+        },
+        "jinyTranslate.enableCache": {
+          "type": "boolean",
+          "default": true,
+          "description": "Cache recent translations in memory to speed up repeated requests."
+        },
+        "jinyTranslate.googleApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional official Google Cloud Translation API v2 key. Leave empty to use the free no-key engine."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "compile": "node build.js",
+    "watch": "node build.js --watch",
+    "build": "node build.js --minify",
+    "test": "node --test test/*.test.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}
